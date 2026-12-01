@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "danceflow",
+  "version": "${version}",
+  "name": "DanceFlow",
+  "description": "Cosméticos e danças com menu e roda radial. Só quem tem o mod instalado vê os outros jogadores.",
+  "authors": ["Você"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.danceflow.DanceFlow"],
+    "client": ["dev.danceflow.client.DanceFlowClient"]
+  },
+  "mixins": ["danceflow.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
