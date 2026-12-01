@@ -20,12 +20,20 @@ jobs:
           gradle-version: 9.2.1
 
       - name: Build
-        run: gradle build --no-daemon
+        run: |
+          FILE=$(find . -name settings.gradle | head -1)
+          if [ -z "$FILE" ]; then
+            echo "ERRO: settings.gradle nao encontrado. Os arquivos do projeto nao foram enviados."
+            ls -R | head -50
+            exit 1
+          fi
+          cd "$(dirname "$FILE")"
+          gradle build --no-daemon
 
       - name: Enviar o .jar
         uses: actions/upload-artifact@v4
         with:
           name: danceflow-jar
           path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+            **/build/libs/*.jar
+            !**/build/libs/*-sources.jar
